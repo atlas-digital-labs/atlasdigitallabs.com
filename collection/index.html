@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#031523">
+  <title>Shared Collection | Whiskey Atlas</title>
+  <meta property="og:title" content="Explore my collection on Whiskey Atlas">
+  <meta property="og:image" content="https://atlasdglabs.com/get/icon.png">
+  <link rel="icon" href="../get/icon.png">
+  <link rel="stylesheet" href="./profile.css">
+  <script type="module" src="./profile.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="https://atlasdglabs.com/get/"><img src="../get/icon.png" alt="">Whiskey Atlas</a>
+    <button class="share" id="share" hidden aria-label="Share collection"><svg aria-hidden="true"><use href="lucide.svg#Share2"/></svg><span>Share</span></button>
+    <a href="https://atlasdglabs.com/get/" class="gold">Download the app <svg aria-hidden="true"><use href="lucide.svg#ArrowUpRight"/></svg></a>
+  </div></header>
+  <div id="status" role="status">Opening collection…</div>
+  <main hidden>
+    <section class="cover">
+      <img id="banner" alt="" hidden>
+      <div class="wrap identity">
+        <div class="portrait" id="portrait"></div>
+        <div class="intro">
+          <h1 id="name"></h1>
+        </div>
+        <div id="stats"></div>
+      </div>
+    </section>
+    <section class="wrap shelf" aria-labelledby="top" hidden>
+      <h2 id="top"><svg aria-hidden="true"><use href="lucide.svg#Crown"/></svg>Top Shelf</h2>
+      <div id="highlights"></div>
+    </section>
+    <section class="wrap library" aria-label="Browse collection">
+      <nav id="tabs" aria-label="Collection views"></nav>
+      <div class="tools">
+        <div class="search-row">
+          <label class="search"><svg aria-hidden="true"><use href="lucide.svg#Search"/></svg><input id="search" type="search" placeholder="Search bottles" aria-label="Search bottles"></label>
+          <div id="layout" role="group" aria-label="Collection layout">
+            <button id="list-view" title="List view" aria-label="List view" aria-pressed="true" aria-controls="grid"><svg aria-hidden="true"><use href="lucide.svg#List"/></svg></button>
+            <button id="shelf-view" title="Shelf view" aria-label="Shelf view" aria-pressed="false" aria-controls="grid"><svg aria-hidden="true"><use href="lucide.svg#LibraryBig"/></svg></button>
+            <button id="grid-view" title="Grid view" aria-label="Grid view" aria-pressed="false" aria-controls="grid"><svg aria-hidden="true"><use href="lucide.svg#LayoutGrid"/></svg></button>
+          </div>
+        </div>
+        <label><svg aria-hidden="true"><use href="lucide.svg#SlidersHorizontal"/></svg><select aria-label="Whiskey style" id="style"></select></label>
+        <label><svg aria-hidden="true"><use href="lucide.svg#ArrowDownWideNarrow"/></svg><select aria-label="Sort by" id="sort"></select></label>
+      </div>
+      <div id="results" role="status"></div>
+      <div id="grid"></div>
+      <div id="shelf-nav" hidden>
+        <button id="previous" aria-label="Previous shelves" title="Previous shelves"><svg aria-hidden="true"><use href="lucide.svg#ChevronLeft"/></svg></button>
+        <input type="range" id="position" min="0" aria-label="Shelf position">
+        <span id="range"></span>
+        <button id="next" aria-label="Next shelves" title="Next shelves"><svg aria-hidden="true"><use href="lucide.svg#ChevronRight"/></svg></button>
+      </div>
+      <button id="more" hidden>Show more <svg aria-hidden="true"><use href="lucide.svg#ChevronDown"/></svg></button>
+    </section>
+  </main>
+  <footer id="download">
+    <img class="mark" src="../get/icon.png" alt="Whiskey Atlas">
+    <h2>Discover. Track. Taste.</h2>
+    <p>Build your own shelf, log guided tastings and share your collection with friends. Free on Whiskey Atlas.</p>
+    <div class="badges">
+      <a href="https://apps.apple.com/us/app/whiskey-atlas/id6795986165"><img src="../get/app-store.svg" alt="Download on the App Store"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.whiskeyatlas.whiskey_atlas"><img src="../get/google-play.png" alt="Get it on Google Play"></a>
+    </div>
+    <a href="https://atlasdglabs.com/whiskey-atlas/privacy.html">Privacy</a>
+    <a href="https://atlasdglabs.com/whiskey-atlas/support.html">Support</a>
+  </footer>
+  <dialog aria-labelledby="dialog-title">
+    <button aria-label="Close" id="close"><svg aria-hidden="true"><use href="lucide.svg#X"/></svg></button>
+    <div id="detail"></div>
+  </dialog>
+</body>
+</html>

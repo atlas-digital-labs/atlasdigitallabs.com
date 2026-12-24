@@ -393,8 +393,11 @@ function render(p) {
   stat('Barrel',new Set(shelf.map(b=>b.brand).filter(Boolean)).size,'Brands');
   stat('NotebookPen',reviews.length,'Tastings');
   const seen=new Set();
-  const top=shelf.filter(b=>b.score!=null||b.favorite).sort((a,b)=>(b.score??-1)-(a.score??-1))
-    .filter(b=>!seen.has(b.id)&&seen.add(b.id)).slice(0,5);
+  // Manual order is restricted to bottles still visible in this collection.
+  const candidates=Array.isArray(p.showcase)
+    ? p.showcase.map(id=>shelf.find(b=>b.id===id)).filter(Boolean)
+    : shelf.filter(b=>b.score!=null).sort((a,b)=>b.score-a.score);
+  const top=candidates.filter(b=>!seen.has(b.id)&&seen.add(b.id)).slice(0,5);
   if(top.length){
     document.querySelector('.shelf').hidden=false;
     for(const b of top) $('highlights').append(card(b,true));

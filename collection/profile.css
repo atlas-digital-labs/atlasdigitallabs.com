@@ -9,7 +9,8 @@ button,input,select{color:inherit;font:inherit;background:none;border:none;paddi
 button,select{cursor:pointer}
 button,a{touch-action:manipulation}
 svg{display:inline-block;vertical-align:middle;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:none;box-shadow:0 3px 0 var(--text)}
+@media(forced-colors:active){:focus-visible{outline:2px solid Highlight}}
 .wrap{width:min(calc(100% - 2 * var(--pad)),1120px);margin-inline:auto}
 header{background:#02111e;border-bottom:1px solid #ffffff14}
 .bar,.brand,.share,.gold,#more,.rating,.tools,.tools label,.badges,.line{display:flex;align-items:center}
@@ -76,6 +77,9 @@ h2{font-size:33px}
 .tools label,#detail input{border:1px solid #324b5d;background:#091f30;border-radius:8px;min-width:0;height:46px;padding:0 14px;gap:10px}
 .tools svg{color:var(--gold);width:18px}
 .tools input,.tools select{width:100%;height:100%}
+.tools label:focus-within{border-color:var(--muted)}
+.tools :is(input,select):focus{outline:none;box-shadow:none}
+@media(forced-colors:active){.tools label:focus-within{outline:2px solid Highlight}}
 .tools input::placeholder{color:var(--muted)}
 .tools select{max-width:155px;text-overflow:ellipsis}
 .tools option{background:var(--panel)}
@@ -85,6 +89,7 @@ h2{font-size:33px}
 #layout button,#shelf-nav button{display:grid;place-items:center;color:var(--muted);width:42px;height:40px;border-radius:6px}
 #layout button svg{color:inherit;width:20px}
 #layout button[aria-pressed=true]{color:var(--gold);background:#20394a;box-shadow:inset 0 0 0 1px #e2ac4a77}
+#layout button[aria-pressed=true]:focus-visible{box-shadow:inset 0 -3px 0 var(--text)}
 #layout button:hover,#shelf-nav button:enabled:hover{color:var(--gold)}
 #results{text-align:center;color:var(--muted)}
 #grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -104,7 +109,7 @@ small,.muted{color:var(--muted);font-size:15px;overflow-wrap:anywhere;max-width:
   column-gap:15px;padding:14px 16px;text-align:left
 }
 .bottle-row+.bottle-row{border-top:1px solid #ffffff1a}
-.bottle-row:focus-visible{outline-offset:-2px}
+.bottle-row:focus-visible{box-shadow:inset 0 -3px 0 var(--text)}
 .bottle-row>img{width:100%;height:94px;object-fit:contain;filter:drop-shadow(1px 4px 3px #0007)}
 .bottle-info{display:grid;gap:5px;overflow-wrap:anywhere}
 .bottle-info strong{font-size:19px;font-weight:600;line-height:1.19}
@@ -145,7 +150,7 @@ small,.muted{color:var(--muted);font-size:15px;overflow-wrap:anywhere;max-width:
 .tier-2{inset-inline:6.335%;bottom:62.116%;height:20.598%}
 .rail .bottle{min-height:0;padding:0;border:0;background:none;height:100%;border-radius:2px}
 .rail .bottle img{width:78.1%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(1px 2px 2px #000b)}
-.rail .bottle:focus-visible{outline:2px solid var(--gold)}
+.rail .bottle:focus-visible{box-shadow:inset 0 -3px 0 var(--text)}
 @media(hover:hover){.rail .bottle:hover img{filter:drop-shadow(0 0 5px #ffc36699) brightness(1.12)}}
 #shelf-nav{display:flex;gap:16px;align-items:center;max-width:600px;margin:16px auto 0}
 #shelf-nav button{border:1px solid #39505e;color:var(--gold);border-radius:50%;flex:none;width:40px}
